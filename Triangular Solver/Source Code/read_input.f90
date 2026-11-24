@@ -7,6 +7,7 @@ subroutine read_input(fname,out,I,J,K,G,M,h,BCL,BCR,BCH,mu,eta,w,SigmaT,SigmaA,n
     logical :: ifxst
     integer :: c,ii,jj,mm,o
     integer :: in,Nsn
+    integer :: Jinput
     
     integer, intent(in) :: out
     integer, intent(out) :: I,J,G,M,K, K_tot
@@ -35,7 +36,8 @@ subroutine read_input(fname,out,I,J,K,G,M,h,BCL,BCR,BCH,mu,eta,w,SigmaT,SigmaA,n
         read(line,*) card   !reads the first word before the blank
 
         if (card.eq.'ncell') then
-            read (line,*) card, I, J
+            read (line,*) card, I, Jinput
+            J=Jinput+I-1
         elseif (card.eq.'h') then
             read(line,*) card, h
         elseif (card.eq.'Nsn') then
@@ -63,8 +65,9 @@ subroutine read_input(fname,out,I,J,K,G,M,h,BCL,BCR,BCH,mu,eta,w,SigmaT,SigmaA,n
             read(line,*) card, o, (source(mm,o), mm=1,M)
         elseif (card.eq.'matmap') then
             allocate(material(I,J))
+            material=0
             do ii=1,I
-                read(in,*) (material(ii,jj), jj=1,J)
+                read(in,*) (material(ii,jj+I-ii),jj=1,Jinput)
             enddo
         elseif(card.eq.'tol') then
             read(line,*) card, tolo, toli
