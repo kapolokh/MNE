@@ -286,26 +286,18 @@ area=0.5d0*Htri*dble(h)
             ! bc_face = 4: horizontal face, normal points up
 
             if (neighbor(f,t)/=0) cycle
-            if (iy(a,t)==iy(b,t)) then !if both vertices on same tow, downward triangle
+            if (iy(a,t)==iy(b,t)) then !if both vertices on same row, downward triangle
 
                 if (norm_y(f,t)>0.d0) then 
-
                     bc_face(f,t)=4
-
                 else
-
                     bc_face(f,t)=3
-
                 endif
 
             elseif (norm_x(f,t)<0.d0) then
-
                 bc_face(f,t)=1
-
             else
-
                 bc_face(f,t)=2
-
             endif
         enddo
     enddo
